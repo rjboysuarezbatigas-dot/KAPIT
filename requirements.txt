@@ -1,0 +1,16 @@
+numpy
+pandas
+scipy
+statsmodels
+scikit-learn
+torch
+matplotlib
+plotly
+streamlit
+pysal
+esda
+geopandas
+xarray
+rioxarray
+rasterio
+earthengine-api
