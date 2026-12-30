@@ -1,0 +1,4 @@
+Holdout_Regime,SSL_PR_AUC,SSL_ROC_AUC
+"Spatial-Only (East, 2019–2023 vs 2020 Dry)",0.339,0.9064
+"Temporal-Only (West, 2024–2025 vs 2024 EN)",0.9716,0.9889
+"Spatio-Temporal (East, 2024–2025 vs 2024 EN)",0.7275,0.7805
