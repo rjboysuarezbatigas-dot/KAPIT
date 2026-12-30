@@ -17,18 +17,28 @@ st.caption(
     "and a Masked TCN Autoencoder | Davao del Norte, 2019–2025"
 )
 
+def find_file(name: str):
+    for sub in ["", "metrics", "figures"]:
+        path = (OUTPUTS / sub / name) if sub else (OUTPUTS / name)
+        if path.exists():
+            return path
+    # Fallback: recursive search anywhere under repo root
+    matches = list(ROOT.rglob(name))
+    return matches[0] if matches else None
+
 def load_csv(name: str):
-    path = OUTPUTS / name
-    if path.exists():
+    path = find_file(name)
+    if path is not None:
         return pd.read_csv(path)
+    st.warning(f"CSV `{name}` not found in repository.")
     return None
 
 def show_image(name: str, caption: str):
-    path = OUTPUTS / name
-    if path.exists():
+    path = find_file(name)
+    if path is not None:
         st.image(str(path), caption=caption, use_container_width=True)
     else:
-        st.info(f"Figure `{name}` not found in `outputs/`.")
+        st.info(f"Figure `{name}` not found in repository.")
 
 tab1, tab2, tab3, tab4 = st.tabs([
     "Timeline & Alerts",
