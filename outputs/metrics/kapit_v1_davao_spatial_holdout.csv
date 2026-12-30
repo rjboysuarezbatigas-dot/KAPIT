@@ -1,4 +1,0 @@
-Model,PR_AUC,ROC_AUC
-E1: SSL Only (D_M) [Unseen East],0.7275,0.7805
-E2: CSD Only [Unseen East],0.4301,0.7472
-E3: SSL + CSD [Unseen East],0.7868,0.8936
